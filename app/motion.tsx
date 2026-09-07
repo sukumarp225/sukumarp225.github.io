@@ -13,10 +13,30 @@ export default function Motion() {
         animations.add(id);
         return id;
       };
+      const glyphs = '▚▞#%01234567/[]+·';
+      const originalText = new Map<HTMLElement, string>();
+      const decode = (el: HTMLElement) => {
+        const text = el.textContent ?? '';
+        if (!text) return;
+        originalText.set(el, text);
+        el.classList.add('is-decoding');
+        const startTime = performance.now();
+        const tick = (now: number) => {
+          const progress = Math.min((now - startTime) / 620, 1);
+          const settled = Math.round(text.length * progress);
+          let out = text.slice(0, settled);
+          for (let i = settled; i < text.length; i++) out += text[i] === ' ' ? ' ' : glyphs[Math.random() * glyphs.length | 0];
+          el.textContent = out;
+          if (progress < 1) frame(tick);
+          else { el.textContent = text; el.classList.remove('is-decoding'); originalText.delete(el); }
+        };
+        tick(startTime);
+      };
       const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('is-visible');
         reveal.unobserve(entry.target);
+        if (entry.target.matches('.section-heading, .contact-top')) entry.target.querySelectorAll<HTMLElement>(':scope > .mono').forEach(decode);
         entry.target.querySelectorAll<HTMLElement>('[data-count]').forEach(el => {
           const end = Number(el.dataset.count);
           const startTime = performance.now();
@@ -38,6 +58,8 @@ export default function Motion() {
       const coordinates = document.querySelector<HTMLElement>('.scan-coordinates');
       const statement = document.querySelector<HTMLElement>('.statement');
       const nav = document.querySelector<HTMLElement>('.navigation');
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.navigation nav a'));
+      const spySections = navLinks.map(link => document.querySelector<HTMLElement>(link.getAttribute('href') || 'x'));
       let scrollFrame = 0;
       const updateScroll = () => {
         scrollFrame = 0;
@@ -45,6 +67,9 @@ export default function Motion() {
         if (progressBar) progressBar.style.transform = `scaleX(${total > 0 ? scrollY / total : 0})`;
         if (star) star.style.transform = `rotate(${scrollY * .09}deg)`;
         nav?.classList.toggle('is-scrolled', scrollY > 40);
+        let active = -1;
+        spySections.forEach((section, i) => { if (section && section.getBoundingClientRect().top <= 140) active = i; });
+        navLinks.forEach((link, i) => link.classList.toggle('is-active', i === active));
         if (portrait) {
           const rect = portrait.getBoundingClientRect();
           if (rect.bottom > 0 && rect.top < innerHeight) {
@@ -112,6 +137,9 @@ export default function Motion() {
         window.removeEventListener('resize', onScroll);
         revealElements.forEach(el => el.classList.remove('will-reveal', 'is-visible'));
         document.querySelectorAll<HTMLElement>('[data-count]').forEach(el => { el.textContent = el.dataset.count ?? ''; });
+        originalText.forEach((text, el) => { el.textContent = text; el.classList.remove('is-decoding'); });
+        originalText.clear();
+        navLinks.forEach(link => link.classList.remove('is-active'));
         document.documentElement.classList.remove('motion-enabled');
         star?.style.removeProperty('transform');
         portrait?.style.removeProperty('--portrait-drift');
