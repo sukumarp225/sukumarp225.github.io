@@ -25,3 +25,11 @@
 @keyframes grid-drift{to{background-position:32px 32px,32px 32px}}
 @media(min-width:761px){.work-row:nth-child(2){transition-delay:.09s}.work-row:nth-child(3){transition-delay:.18s}}
 @media(prefers-reduced-motion:reduce){.portrait-grid{animation:none}.testimonial.will-reveal .quote-mark{opacity:1;transform:none}.contact-links.will-reveal>a{opacity:1;transform:none}.is-decoding{color:inherit}}
+/* Resume alignment: four capability columns, credentials, longer engagement lists. */
+.skill li{font-size:.9375rem;gap:12px}.skill li:nth-child(5){transition-delay:.52s}
+@media(min-width:1141px){.skills-grid{grid-template-columns:repeat(4,1fr)}.skill h3{font-size:1.6rem;margin:28px 0}}
+.credentials{margin-top:75px}.credentials-label{display:flex;gap:14px;align-items:center;color:#5d5d58;margin-bottom:32px}.credentials ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--border)}.credentials li{display:flex;justify-content:space-between;align-items:baseline;gap:36px;padding:22px 0;border-bottom:1px solid var(--border)}.credentials h4{font-size:1.125rem;font-weight:500;letter-spacing:-.035em;margin:0}.credentials li p{font-size:.875rem;color:#5d5d58;line-height:1.55;letter-spacing:-.01em;margin:9px 0 0;max-width:640px}.credentials li>span{color:#62625d;white-space:nowrap}.credentials-languages{color:#5d5d58;margin:26px 0 0}
+@media(min-width:761px){.skill:nth-child(4){transition-delay:.27s}.work-row:nth-child(4){transition-delay:.27s}.work-row:nth-child(5){transition-delay:.36s}}
+@media(min-width:761px) and (max-width:1140px){.skills-grid{grid-template-columns:repeat(2,1fr)}.skill{padding:30px 26px 32px 0}.skill:nth-child(even){border-left:1px solid var(--border);padding-left:26px}.skill:nth-child(odd){border-left:0;padding-left:0}.skill:nth-child(n+3){border-top:1px solid var(--border)}}
+@media(max-width:760px){.credentials{margin-top:45px}.credentials li{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 0}.credentials h4{font-size:1rem}.skill h3{font-size:1.7rem}}
+@media(max-width:760px){.metric strong{font-size:clamp(1.9rem,7.6vw,4.5rem)}.metric+.metric{padding-left:12px}.metric{padding-right:10px}}
