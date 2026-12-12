@@ -15,8 +15,8 @@ export const site = {
   phone: '+91 90369 97527',
   phoneHref: 'tel:+919036997527',
   // As printed on the Dec 2026 resume.
-  linkedin: 'https://www.linkedin.com/in/sukumarpatra',
-  linkedinLabel: 'in/sukumarpatra',
+  linkedin: 'https://www.linkedin.com/in/sukumar-patra-683a62166/',
+  linkedinLabel: 'in/sukumar-patra',
   github: 'https://github.com/sukumarpatra',
   githubLabel: 'sukumarpatra',
   resume: '/Sukumar_Patra_Resume.pdf',
