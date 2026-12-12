@@ -1,75 +1,81 @@
-import Motion from './motion';
-import Image from 'next/image';
-const Arrow = () => <span aria-hidden="true">↗</span>;
-const jobs = [
-  { years: 'Mar 2023 – Present', company: 'Tech Mahindra', role: 'Business Analyst', description: 'Owned scope definition and the risk-adjusted roadmap for a $300K enterprise delivery program — shipped on schedule and 8% under budget. Architected a unified CSAT and RMT executive dashboard in Power BI, consolidating KPIs from four source systems into a single leadership view and retiring a manual reporting cycle worth ~18 analyst hours a week.', tags: ['Power BI', 'BRD / FRD', 'AppSheet', 'OKR Tracking'] },
-  { years: '2022 – Present', company: 'Etidhi Solutions', role: 'Analytics & Solutions Consulting', description: 'Independent analytics and BI delivery for healthcare, manufacturing and public-sector clients — procurement analysis, dashboard validation, canonical data modelling, and LLM agents running in production. Discovery framework through to shipped dashboard.', tags: ['SQL', 'Python', 'RAG', 'n8n'] },
-  { years: 'Jul 2019 – Dec 2021', company: 'PetPal', role: 'Front-End Developer', description: 'Built and maintained an e-commerce storefront UI in HTML5, CSS3 and JavaScript, improving mobile page-load performance by ~30% with measurable gains in session duration. Ran live product-catalog and inventory management in SQL, sustaining 3× traffic spikes without degradation.', tags: ['JavaScript', 'HTML5 / CSS3', 'SQL'] },
-];
-const engagements = [
-  { sector: 'Healthcare', client: 'Multi-unit hospital network', headline: '₹243 CR REVENUE · 18,504 SKUS', description: 'Analysed procurement and supply-chain data across six units. Built an executive BI dashboard and SCM operations view surfacing vendor-rationalisation and consolidation opportunities, on top of a 36-question discovery framework spanning six stakeholder personas.', tags: ['Procurement Analytics', 'Executive BI', 'Discovery Design'] },
-  { sector: 'Manufacturing', client: 'Dashboard validation audit', headline: '133,989 ROWS RECONCILED', description: 'Audited a management dashboard against source data and found a reported ₹8.84 Cr inventory position was a mixed-period valuation against an actual latest-month figure of ₹11.72 Cr — alongside BOM integrity gaps affecting roughly half of finished-goods codes. Delivered a formal validation report.', tags: ['Data Validation', 'BOM Integrity', 'Audit Reporting'] },
-  { sector: 'Public Sector', client: 'Tea Board of India, South Zone', headline: '60-PARAMETER CANONICAL MODEL', description: 'Designed a statutory compliance monitoring platform against the Tea Marketing Control Order 2003, reconciling sample-testing registers from three regional offices (3,333 records) with divergent schemas, plus acceptance criteria for phased implementation.', tags: ['Compliance', 'Data Modelling', 'Acceptance Criteria'] },
-  { sector: 'Operations', client: 'Multi-site operations analytics', headline: '16 MONTHS · 5 LOCATIONS', description: 'Built a financial master dataset reconciling source invoices against ledger entries to establish unit-level profitability, flag ~₹4L of unbilled receivables and correct ROI on deployed capital.', tags: ['Reconciliation', 'Unit Economics', 'ROI Analysis'] },
-  { sector: 'Applied AI', client: 'LLM agents in production', headline: 'WHATSAPP & EMAIL AUTOMATION', description: 'Deployed LLM-driven WhatsApp and email agents on n8n — LangChain orchestration, RAG retrieval over a Postgres/PGVector knowledge base, persistent chat memory and human-approval gating before any customer-facing send.', tags: ['LangChain', 'PGVector', 'n8n', 'Human-in-the-loop'] },
-];
-const ventures = [
-  { category: 'Hospitality', name: 'Petpal+', description: 'A pet-specific social platform for sharing the love and excitement pet owners experience with their companions.', status: 'Inactive', field: 'Bengaluru', code: 'P+', className: 'petpal', tags: ['COMMUNITY', 'CONNECTION', 'COMPANIONSHIP'] },
-  { category: 'HealthTech', name: 'ZeroHuman', description: 'AI-powered ROI platform for healthcare. Bootstrap model using RAG to extract insights from medical records, diagnostics, and health data.', status: 'Building', field: 'Healthcare AI', code: 'ZH', className: 'zero', tags: ['MEDICAL RECORDS', 'RAG', 'ACTIONABLE INSIGHTS'] },
-  { category: 'Agri AI', name: 'Crofters India', description: 'Agri-tech ecosystem with YOLO-based disease detection, IoT sensor dashboards, and integrated supply chain for farm managers.', status: 'Active', field: 'Agri-tech', code: 'CI', className: 'crofters', tags: ['DISEASE DETECTION', 'IoT', 'SUPPLY CHAIN'] },
-  { category: 'AI Neobank', name: 'FOLO', description: 'AI-first neobank for India’s gig economy with KYC flow, FOLO Score, Auto-Skim savings, and Mitra — a Hinglish AI assistant.', status: 'Building', field: 'Fintech', code: 'FO', className: 'folo', tags: ['FOLO SCORE', 'AUTO-SKIM', 'MITRA AI'] },
-];
-const skills = [
-  { category: 'Data & BI', title: 'Data & Intelligence', items: ['SQL', 'Python (pandas, NumPy, scikit-learn)', 'Power BI · DAX', 'Looker Studio · Advanced Excel', 'Statistical & root-cause analysis'] },
-  { category: 'Business Analysis', title: 'Requirements & Process', items: ['BRD / FRD / user stories', 'Process mapping · BPMN & UML', 'KPI framework design', 'Stakeholder management · OKRs', 'Discovery workshops'] },
-  { category: 'Applied AI', title: 'LLM Systems', items: ['LLM integration (Claude, GPT-4, Gemini)', 'Prompt engineering', 'RAG pipelines · LangChain', 'Multi-agent workflow design', 'n8n automation'] },
-  { category: 'Engineering', title: 'Build & Ship', items: ['JavaScript · React', 'REST APIs', 'AppSheet', 'Chrome extension development', 'Figma · HTML5 / CSS3'] },
-];
-const credentials = [
-  { title: 'Google Data Analytics Professional Certificate', detail: 'Google / Coursera', period: 'CERTIFICATION' },
-  { title: 'Coursework in Business Administration (Business & Finance)', detail: 'International Academy of Management & Entrepreneurship — two years completed; degree not conferred.', period: '2017 – 2019' },
-  { title: 'Pre-University — Business, Accounts & Mathematics', detail: 'Christ College, Bengaluru', period: '2015 – 2017' },
-];
+import About from './components/About';
+import ContactSection from './components/ContactSection';
+import Expertise from './components/Expertise';
+import Footer from './components/Footer';
+import Hero from './components/Hero';
+import HighlightCard from './components/HighlightCard';
+import MotionProvider from './components/motion/MotionProvider';
+import Navigation from './components/Navigation';
+import ProjectGallery from './components/ProjectGallery';
+import ScrollProgress from './components/ScrollProgress';
+import SectionHeading from './components/SectionHeading';
+import SectionIndex from './components/SectionIndex';
+import WorkflowSection from './components/WorkflowSection';
+import { highlights } from './content';
+
 export default function Home() {
-  return <main id="top">
-    <Motion/>
-    <div className="scroll-progress" aria-hidden="true"/>
-    <a className="skip-link" href="#work">Skip to content</a>
-    <header className="navigation">
-      <a href="#top" className="wordmark" aria-label="Sukumar Patra home"><span className="brand-mark">sp</span><span>SUKUMAR<br/>PATRA</span></a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#ventures">Ventures</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-      <a className="nav-contact" href="#contact">GET IN TOUCH <Arrow/></a>
-    </header>
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-topline"><span className="mono"><i className="status-dot"/> TECHNICAL BUSINESS ANALYST · DATA, BI & APPLIED AI</span><span className="mono">BENGALURU, INDIA ↗</span></div>
-      <h1 id="hero-title"><span className="title-line"><span>SUKUMAR</span></span><span className="title-line muted"><span>PATRA</span></span><span className="hero-star" aria-hidden="true"><span>✳</span></span></h1>
-      <div className="hero-bottom">
-        <div className="hero-copy"><span className="mono eyebrow">[ HELLO, I’M SUKUMAR PATRA ]</span><p>Requirements to data model to production dashboard — the whole path, not a hand-off at the spec.</p><div className="hero-actions"><a className="button" href="#work"><span>Explore my work</span><Arrow/></a><a className="text-link" href="/Sukumar_Patra_Resume.pdf" download>Download CV ↓</a></div><div className="hero-note mono"><span className="tiny-cross">+</span> <span className="role-labels">{['Technical Business Analyst', 'Data & BI', 'Applied AI', 'Requirements Architect', 'Automation Designer'].map((role, index) => <span className="role-label" key={role} style={{ animationDelay: `${index * 2}s` }}>{role}{index < 4 && <b aria-hidden="true"> · </b>}</span>)}</span></div></div>
-        <div className="portrait-panel"><div className="portrait-grid"/><Image unoptimized src="/portrait.png" alt="Sukumar Patra" width="1792" height="2108" fetchPriority="high"/><span className="portrait-corner top-left"/><span className="portrait-corner bottom-right"/><div className="portrait-label mono">SP—001<br/>BUSINESS ANALYST / BUILDER</div><span className="scan-coordinates mono" aria-hidden="true">X: 000 / Y: 000</span><div className="scan-label mono">FOCUS: HUMAN → SYSTEM</div></div>
-      </div>
-      <div className="hero-footer mono"><span>INDEPENDENT THINKING. MEASURABLE OUTCOMES.</span><a href="#work">SCROLL TO EXPLORE ↓</a></div>
-    </section>
-    <section className="intro section" aria-label="About Sukumar">
-      <div className="intro-label mono"><span className="tiny-cross">+</span> THE WAY I THINK</div>
-      <p className="statement reveal">6+ YEARS ACROSS ENTERPRISE DELIVERY AND INDEPENDENT CONSULTING FOR <span>HEALTHCARE, MANUFACTURING AND PUBLIC-SECTOR CLIENTS.</span></p><p className="section-description intro-current reveal">Strong in SQL, Python and Power BI; recent delivery work in <strong>LLM-based automation and RAG pipelines</strong>. Comfortable presenting findings to CXO and government stakeholders.</p>
-      <div className="metrics"><div className="metric reveal"><strong><span data-count="6">6</span>+</strong><span className="mono">YEARS DELIVERING</span></div><div className="metric reveal"><strong><span data-count="18">18</span></strong><span className="mono">HRS/WEEK RECLAIMED</span><p>Manual executive reporting cycle replaced by a single unified Power BI view</p></div><div className="metric reveal"><strong><em>$</em><span data-count="300">300</span>K</strong><span className="mono">PROGRAM OWNED</span><p>Enterprise delivery shipped on schedule and 8% under budget</p></div></div>
-    </section>
-    <section className="section work-section" id="work"><div className="section-heading reveal"><span className="mono">[01 / EXPERIENCE]</span><div><h2>WHERE I’VE<br/><span className="muted">WORKED</span></h2><p className="section-description">Enterprise delivery to independent consulting — measurable outcomes through data, requirements rigour, and automation.</p></div></div>
-      <div className="work-list">{jobs.map((job, index) => <article className="work-row reveal" key={job.company}><div className="work-date mono"><span>[0{index + 1}]</span><span>{job.years}</span></div><div className="work-title"><span className="mono">{job.company}</span><h3>{job.role}</h3></div><div className="work-description"><p>{job.description}</p><div className="tags">{job.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div>
-    </section>
-    <section className="section engagements-section" id="engagements"><div className="section-heading reveal"><span className="mono">[02 / ENGAGEMENTS]</span><div><h2>SELECTED<br/><span className="muted">DELIVERY</span></h2><p className="section-description">Consulting work across healthcare, manufacturing, public sector and applied AI — each taken from discovery through to a shipped artefact.</p></div></div>
-      <div className="work-list">{engagements.map((item, index) => <article className="work-row reveal" key={item.client}><div className="work-date mono"><span>[0{index + 1}]</span><span>{item.sector.toUpperCase()}</span></div><div className="work-title"><span className="mono">{item.headline}</span><h3>{item.client}</h3></div><div className="work-description"><p>{item.description}</p><div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div></article>)}</div>
-    </section>
-    <section id="ventures" className="section ventures-section"><div className="section-heading reveal"><span className="mono">[03 / VENTURES]</span><div><h2>WHAT I’M<br/><span className="muted">BUILDING</span></h2><p className="section-description">Across AI, hospitality, fintech, and agriculture — always at the intersection of technology and real-world impact.</p></div></div>
-      <div className="venture-grid">{ventures.map((venture, index) => <article className={`venture reveal ${venture.className}`} key={venture.name}>
-        <div className="venture-visual" aria-hidden="true"><div className="venture-top mono"><span>{venture.category.toUpperCase()}</span><span>PROJECT—0{index + 1}</span></div><span className="venture-code">{venture.code}</span><div className="venture-cross">+</div><div className="venture-process mono">{venture.tags.map((tag, i) => <span key={tag}>{i > 0 && <b>→</b>}{tag}</span>)}</div></div>
-        <div className="venture-meta"><h3>{venture.name}</h3><span className="mono"><i className={`status-dot ${venture.status === 'Inactive' ? 'inactive' : ''}`}/>{venture.status}</span></div><p>{venture.description}</p><span className="venture-field mono">{venture.category} / {venture.field}</span>
-      </article>)}</div>
-    </section>
-    <section id="skills" className="section skills-section"><div className="section-heading reveal"><span className="mono">[04 / CAPABILITIES]</span><h2>CORE<br/><span className="muted">CAPABILITIES</span></h2></div><div className="skills-grid">{skills.map((skill, index) => <article className="skill reveal" key={skill.title}><div className="skill-top mono"><span>{skill.category.toUpperCase()}</span><span>[0{index + 1}]</span></div><h3>{skill.title}</h3><ul>{skill.items.map(item => <li key={item}><span aria-hidden="true">↗</span>{item}</li>)}</ul></article>)}</div>
-      <div className="credentials reveal"><span className="mono credentials-label"><span className="tiny-cross">+</span> CERTIFICATIONS & EDUCATION</span><ul>{credentials.map(item => <li key={item.title}><div><h4>{item.title}</h4><p>{item.detail}</p></div><span className="mono">{item.period}</span></li>)}</ul><p className="credentials-languages mono">LANGUAGES: ENGLISH · HINDI · BENGALI</p></div>
-    </section>
-    <aside className="currently"><span className="mono"><i className="status-dot"/> CURRENTLY</span><p>Business Analyst at <strong>Tech Mahindra</strong> · consulting on data, BI and LLM automation</p><span className="mono">SQL · POWER BI · RAG ↗</span></aside>
-    <section id="contact" className="section contact"><div className="contact-top reveal"><span className="mono">[05 / WHAT’S NEXT]</span><span className="mono">A GOOD CONVERSATION IS A GOOD START.</span></div><div className="contact-heading reveal"><h2>LET’S BUILD<br/>SOMETHING<span className="accent">.</span></h2><a className="contact-arrow" href="mailto:sukumarp225@gmail.com" aria-label="Email Sukumar Patra"><Arrow/></a></div><div className="contact-bottom"><div><p className="contact-description">Have a project, idea, or opportunity?<br/>I’d love to hear from you.</p><div className="hero-actions contact-actions"><a className="button" href="https://www.linkedin.com/in/sukumar-patra-683a62166/" target="_blank" rel="noopener noreferrer">LinkedIn <Arrow/></a><a className="text-link" href="/Sukumar_Patra_Resume.pdf" download>Download CV ↓</a></div></div><div className="contact-links reveal"><a href="mailto:sukumarp225@gmail.com"><span><small className="mono">EMAIL</small>sukumarp225@gmail.com</span><Arrow/></a><a href="tel:+919036997527"><span><small className="mono">PHONE</small>+91 90369 97527</span><Arrow/></a><a href="https://www.linkedin.com/in/sukumar-patra-683a62166/" target="_blank" rel="noopener noreferrer"><span><small className="mono">LINKEDIN</small>sukumar-patra</span><Arrow/></a><a href="/Sukumar_Patra_Resume.pdf" download><span><small className="mono">RESUME</small>Download CV (PDF)</span><span aria-hidden="true">↓</span></a></div></div><footer className="footer mono"><span>© 2026 SUKUMAR PATRA</span><span>BENGALURU, INDIA</span><a href="#top">BACK TO TOP ↑</a></footer></section>
-  </main>;
+  return (
+    <MotionProvider>
+      <a className="skip-link" href="#work">
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <Navigation />
+      <SectionIndex />
+
+      <main id="top" className="canvas">
+        <Hero />
+
+        <section
+          id="work"
+          className="section work"
+          aria-labelledby="work-title"
+        >
+          <div className="container">
+            <SectionHeading
+              id="work-title"
+              index="01"
+              label="Case studies & ventures"
+              title="Selected Work"
+              intro="A collection of digital products, intelligent systems and solutions built to solve meaningful problems."
+              className="section-heading-split"
+            />
+            <ProjectGallery />
+          </div>
+        </section>
+
+        <Expertise />
+
+        <WorkflowSection />
+
+        <About />
+
+        <section
+          id="highlights"
+          className="section highlights"
+          aria-labelledby="highlights-title"
+        >
+          <div className="container">
+            <SectionHeading
+              id="highlights-title"
+              index="05"
+              label="On the record"
+              title="Outcomes, not adjectives."
+              intro="No borrowed praise — just verified results from enterprise delivery and product work."
+              className="section-heading-split"
+            />
+            <div className="hl-grid">
+              {highlights.map((h, i) => (
+                <HighlightCard key={h.label} index={i} {...h} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <ContactSection />
+      </main>
+
+      <Footer />
+    </MotionProvider>
+  );
 }
