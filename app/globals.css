@@ -2326,6 +2326,10 @@ html.is-locked {
   flex: 1;
 }
 
+.expertise:not(.is-row) .xp-item-foundations {
+  grid-column: 1 / -1;
+}
+
 .xp-foundations {
   display: flex;
   flex-direction: column;
@@ -2354,13 +2358,37 @@ html.is-locked {
   font-weight: 500;
 }
 
-/* Desktop: one row; when it overflows, the stage pins and the row travels sideways. */
+/* Desktop without the sideways row (e.g. reduced motion): an aligned 3-up grid,
+   with the foundations panel closing it out across the full width. */
 @media (min-width: 900px) {
-  .xp-viewport {
+  .xp-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .expertise:not(.is-row) .xp-item-foundations {
+    grid-column: 1 / -1;
+  }
+
+  .expertise:not(.is-row) .xp-foundations {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .expertise:not(.is-row) .xp-foundations ul {
+    justify-content: flex-end;
+  }
+}
+
+/* Desktop with motion: one row; when it overflows, the stage pins and the row travels sideways. */
+@media (min-width: 900px) {
+  .expertise.is-row .xp-viewport {
     overflow: hidden;
   }
 
-  .xp-track {
+  .expertise.is-row .xp-track {
     display: flex;
     flex-wrap: nowrap;
     width: 100%;
@@ -2371,7 +2399,7 @@ html.is-locked {
     );
   }
 
-  .xp-item {
+  .expertise.is-row .xp-item {
     flex: none;
     width: clamp(300px, 27vw, 380px);
   }

@@ -9,11 +9,19 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { capabilities, foundations } from '../content';
 import { cascade, duration, ease, stagger, viewportOnce } from '../lib/motion';
 import CapabilityCard from './CapabilityCard';
 import { Reveal } from './motion/Reveal';
+
+const noopSubscribe = () => () => {};
 
 const TITLE =
   'Technology should not just solve problems. It should create new possibilities.';
@@ -45,8 +53,16 @@ function Word({
  * section scrolls into place — deliberately different from the masked line
  * reveals used elsewhere.
  */
-function ScrollTitle({ reduced }: { reduced: boolean | null }) {
+function ScrollTitle({ reduced: prefersReduced }: { reduced: boolean | null }) {
   const ref = useRef<HTMLHeadingElement>(null);
+  // The server can't know the motion preference, so match its markup on the
+  // first client render and only swap to static words after mount.
+  const mounted = useSyncExternalStore(
+    noopSubscribe,
+    () => true,
+    () => false,
+  );
+  const reduced = mounted && prefersReduced;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start 92%', 'start 30%'],
@@ -125,14 +141,19 @@ export default function Expertise() {
   const trackRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const [travel, setTravel] = useState(0);
+  const [wide, setWide] = useState(false);
   const [index, setIndex] = useState(1);
-  const horizontal = travel > 0 && !reduced;
+  // The single sideways row only exists when it can actually travel; otherwise
+  // (narrow screens, reduced motion) the cards fall back to an aligned grid.
+  const row = wide && !reduced;
+  const horizontal = row && travel > 0;
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 900px)');
     const measure = () => {
+      setWide(mq.matches);
       const track = trackRef.current;
-      if (!track || !mq.matches) return setTravel(0);
+      if (!track || !mq.matches || reduced) return setTravel(0);
       const viewport = track.parentElement?.clientWidth ?? window.innerWidth;
       setTravel(Math.max(0, track.scrollWidth - viewport));
     };
@@ -144,7 +165,7 @@ export default function Expertise() {
       ro.disconnect();
       mq.removeEventListener('change', measure);
     };
-  }, []);
+  }, [reduced, wide]); // re-measure once the row layout has been applied
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -170,7 +191,7 @@ export default function Expertise() {
     <section
       id="expertise"
       ref={sectionRef}
-      className={`section expertise${horizontal ? ' is-horizontal' : ''}`}
+      className={`section expertise${row ? ' is-row' : ''}${horizontal ? ' is-horizontal' : ''}`}
       aria-labelledby="expertise-title"
       style={horizontal ? { height: `calc(100vh + ${travel}px)` } : undefined}
     >
@@ -244,7 +265,11 @@ export default function Expertise() {
                 <CapabilityCard capability={c} index={i} />
               </DepthItem>
             ))}
-            <DepthItem x={x} horizontal={horizontal} className="xp-item">
+            <DepthItem
+              x={x}
+              horizontal={horizontal}
+              className="xp-item xp-item-foundations"
+            >
               <div className="xp-foundations">
                 <span className="label">Foundations in every engagement</span>
                 <ul>
